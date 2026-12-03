@@ -807,10 +807,16 @@ function kpFreshBack(){document.getElementById('kpFreshTopic').style.display='no
 <footer>إعداد المعلمة: هاجر الثقفي<br>مديرة المدرسة: سهام الشريف<br>الطفولة المبكرة بالابتدائية الحادية والتسعون<br>وزارة التعليم – المملكة العربية السعودية</footer>
 <script>
 function toggleTicker(btn){
- const win=document.getElementById('tickerWindow');
+ const win=document.getElementById('tickerWindow');if(!win)return;
  const paused=win.classList.toggle('paused');
- btn.textContent=paused?'▶ تشغيل':'⏸ إيقاف';
+ if(btn)btn.textContent=paused?'▶ تشغيل':'⏸ إيقاف';
 }
+document.addEventListener('DOMContentLoaded',function(){
+ const win=document.getElementById('tickerWindow');
+ const btn=document.querySelector('#tickerStrip button[onclick^="toggleTicker"]');
+ if(win)win.classList.remove('paused');
+ if(btn)btn.textContent='⏸ إيقاف';
+});
 const artQuizQuestions=[
 {q:'ما الألوان الأساسية؟',opts:['الأخضر والبرتقالي والبنفسجي','الأحمر والأصفر والأزرق','الأبيض والأسود والرمادي','الوردي والبني والرمادي'],a:1,why:'الألوان الأساسية هي الأحمر والأصفر والأزرق، ومنها نمزج ألوانًا أخرى.'},
 {q:'أيُّ هذه الخطوط يُسمّى خطًا متموجًا؟',opts:['خط مستقيم','خط متعرج','خط يشبه أمواج البحر','خط دائري مغلق'],a:2,why:'الخط المتموج يشبه حركة أمواج البحر، ويتتابع بانحناءات ناعمة.'},
@@ -2286,7 +2292,7 @@ window.renderCustomSections=function(){
    let boostTile=grid.querySelector('#weeklyBoostHomeTile');
    if(!boostTile){boostTile=document.createElement('a');boostTile.id='weeklyBoostHomeTile';boostTile.className='tile';grid.appendChild(boostTile);}
    boostTile.href='#stars';boostTile.innerHTML='<span>🏅</span><strong>لوحة التعزيز</strong>';
-   boostTile.onclick=function(e){e.preventDefault();if(typeof window.showSiteSection==='function')window.showSiteSection('stars');setTimeout(()=>window.revealHonorRoll(),120);};
+   boostTile.onclick=function(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(typeof window.showSiteSection==='function'){window.showSiteSection('stars');}else{const home=document.getElementById('main-sections'),target=document.getElementById('stars');if(home)home.style.display='none';document.querySelectorAll('main>.section').forEach(s=>s.style.display=s===target?'block':'none');if(target)target.style.display='block';}setTimeout(()=>{if(typeof window.revealHonorRoll==='function')window.revealHonorRoll();const target=document.getElementById('stars');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});},180);return false;};
    const keep=grid.querySelector('#knowledgeProductionHomeTile');
    [...grid.querySelectorAll('[data-custom-section-tile="1"]')].forEach(e=>{if(normTileName(e.textContent).includes('الانتاج المعرفي'))e.remove()});
    if(keep){const icon=keep.querySelector('span'),label=keep.querySelector('strong');if(icon)icon.textContent='📚';if(label)label.textContent='الإنتاج المعرفي';keep.href='#knowledgeProductionFresh';keep.onclick=function(e){e.preventDefault();openKPFresh()};}
