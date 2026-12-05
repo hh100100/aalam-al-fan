@@ -751,7 +751,7 @@ function revealSustainJourney(){
 }
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='sustainJourneyMaterial')updateSustainJourneyStart();});
 </script>
-</main></main>
+</main>
 <style>
 #knowledgeProductionFresh{box-sizing:border-box;color:#453653}
 #knowledgeProductionFresh *{box-sizing:border-box}
@@ -948,10 +948,7 @@ function showArtAchievementAward(studentName,className,activity){
  add(studentName||'فناننا الصغير','font-size:27px;font-weight:900;color:#542778');add(className||'','font-size:18px');add('أكمل بنجاح: '+activity,'font-size:17px');
  add('المعلمة: هاجر الثقفي','margin-top:12px;padding-top:16px;border-top:1px solid #d9ad55;font-weight:900;font-size:20px');add('يا بطل الإبداع، كل محاولة منك اكتشاف عظيم!','font-size:17px;color:#9c5198');
  card.appendChild(cert);const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px';
- const print=document.createElement('button');print.textContent='🖨️ طباعة / حفظ PDF';print.style.cssText='border:0;border-radius:16px;padding:13px 18px;background:#e9ddf5;color:#654087;font-weight:800';print.onclick=()=>{const w=window.open('','_blank');if(!w)return;w.document.write('<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>وسام الإنجاز الفني</title><style>body{font-family:Tahoma,Arial;padding:15px}*{box-sizing:border-box}.cert{min-height:95vh;border:8px double #d9ad55;border-radius:28px;background:linear-gradient(135deg,#f4e5ff,#fffdf6 52%,#d9f7f2);text-align:center;padding:30px;color:#70418e;display:flex;flex-direction:column;justify-content:center;gap:14px}.cert h1{font-size:38px;color:#7739a0}.cert h2{font-size:28px;color:#12898d}</style></head><body><div class="cert">'+cert.innerHTML+'</div>
-
-
-</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),350)};actions.appendChild(print);
+ const print=document.createElement('button');print.textContent='🖨️ طباعة / حفظ PDF';print.style.cssText='border:0;border-radius:16px;padding:13px 18px;background:#e9ddf5;color:#654087;font-weight:800';print.onclick=()=>{const w=window.open('','_blank');if(!w)return;w.document.write('<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>وسام الإنجاز الفني</title><style>body{font-family:Tahoma,Arial;padding:15px}*{box-sizing:border-box}.cert{min-height:95vh;border:8px double #d9ad55;border-radius:28px;background:linear-gradient(135deg,#f4e5ff,#fffdf6 52%,#d9f7f2);text-align:center;padding:30px;color:#70418e;display:flex;flex-direction:column;justify-content:center;gap:14px}.cert h1{font-size:38px;color:#7739a0}.cert h2{font-size:28px;color:#12898d}</style></head><body><div class="cert">'+cert.innerHTML+'</div>\n\n</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),350)};actions.appendChild(print);
  const close=document.createElement('button');close.textContent='إغلاق';close.style.cssText='border:0;border-radius:16px;padding:13px 18px;background:#783e9c;color:white;font-weight:800';close.onclick=()=>modal.remove();actions.appendChild(close);card.appendChild(actions);modal.appendChild(card);document.body.appendChild(modal);
 }
 
