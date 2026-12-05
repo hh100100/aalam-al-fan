@@ -404,7 +404,7 @@ body>*{position:relative;z-index:1}
 <div class="art-home-group"><h3>💌 تواصل وتابع</h3><div class="art-home-grid">
 <a class="tile" href="#ask"><span>💌</span><strong>اسأل معلمتي</strong></a>
 <a class="tile" id="studentPointsHomeTile" href="#student-points" onclick="showSiteSection('student-points');return false;"><span>⭐</span><strong>نقاطي</strong></a>
-<a class="tile" href="#reinforcement"><span>🎖️</span><strong>لوحة التعزيز</strong></a>
+<a class="tile" id="reinforcementHomeTile" href="#stars" onclick="showSiteSection('stars');return false;"><span>🎖️</span><strong>لوحة التعزيز</strong></a>
 </div></div></section>
 <section class="section" id="student-points"><button type="button" class="section-back secondary" onclick="showSiteSection('home')">↩ العودة إلى الصفحة الرئيسية</button><h2>⭐ نقاطي</h2><p>تابع نقاطك التي حصلت عليها مقابل مشاركاتك وإبداعك.</p><div class="my-points-card"><div class="my-points-icon">⭐</div><h3>اكتشف نقاطك</h3><p>اختَر اسمك وصفك، ثم اضغط على عرض نقاطي</p><select id="myPointsStudent"><option value="">اختَر الاسم والصف</option></select><button class="my-points-button" onclick="showMyPoints()">عرض نقاطي ✨</button><div id="myPointsResult" class="my-points-result" aria-live="polite">نقاطك بانتظارك 🌟</div><div id="studentPointsTeacherManager" style="display:none" class="card"><h3>إدارة النقاط</h3><select id="pointStudent"><option value="">اختاري الاسم</option></select><label>عدد النقاط</label><input id="pointValue" type="number" min="1" max="100"><label>السبب</label><input id="pointReason"><button onclick="awardStudentPoints()">إضافة النقاط</button><button onclick="addRosterStudent()">＋ إضافة طالب / طالبة</button></div></div></section>
 <section class="section" id="azkar"><button type="button" class="section-back secondary" onclick="showSiteSection('home')">↩ العودة إلى الصفحة الرئيسية</button><div style="max-width:950px;margin:auto"><div style="text-align:center;margin:10px auto 24px"><div style="font-size:34px">⛅️ 🤍</div><h2 style="margin:8px 0;color:#426b79">أذكار الصباح والمساء</h2><p class="muted">نورٌ لقلوبنا، وطمأنينةٌ ليومنا، وحفظٌ من الله</p></div><div id="azkarChoices" class="grid" style="gap:16px"><button type="button" onclick="openAzkar('morning')" style="text-align:center;border:1px solid #d9eee4;border-radius:24px;padding:25px 16px;background:linear-gradient(145deg,#fffdf1,#e7f7ed);color:#416b58"><span style="font-size:42px">🌅</span><h3>أذكار الصباح</h3><span>ابدأ يومك بذكر الله</span></button><button type="button" onclick="openAzkar('evening')" style="text-align:center;border:1px solid #dce2f7;border-radius:24px;padding:25px 16px;background:linear-gradient(145deg,#f8f7ff,#e8edff);color:#555e91"><span style="font-size:42px">🌙</span><h3>أذكار المساء</h3><span>اختم يومك بذكر الله</span></button></div>
@@ -948,7 +948,33 @@ function showArtAchievementAward(studentName,className,activity){
  add(studentName||'فناننا الصغير','font-size:27px;font-weight:900;color:#542778');add(className||'','font-size:18px');add('أكمل بنجاح: '+activity,'font-size:17px');
  add('المعلمة: هاجر الثقفي','margin-top:12px;padding-top:16px;border-top:1px solid #d9ad55;font-weight:900;font-size:20px');add('يا بطل الإبداع، كل محاولة منك اكتشاف عظيم!','font-size:17px;color:#9c5198');
  card.appendChild(cert);const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px';
- const print=document.createElement('button');print.textContent='🖨️ طباعة / حفظ PDF';print.style.cssText='border:0;border-radius:16px;padding:13px 18px;background:#e9ddf5;color:#654087;font-weight:800';print.onclick=()=>{const w=window.open('','_blank');if(!w)return;w.document.write('<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>وسام الإنجاز الفني</title><style>body{font-family:Tahoma,Arial;padding:15px}*{box-sizing:border-box}.cert{min-height:95vh;border:8px double #d9ad55;border-radius:28px;background:linear-gradient(135deg,#f4e5ff,#fffdf6 52%,#d9f7f2);text-align:center;padding:30px;color:#70418e;display:flex;flex-direction:column;justify-content:center;gap:14px}.cert h1{font-size:38px;color:#7739a0}.cert h2{font-size:28px;color:#12898d}</style></head><body><div class="cert">'+cert.innerHTML+'</div></body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),350)};actions.appendChild(print);
+ const print=document.createElement('button');print.textContent='🖨️ طباعة / حفظ PDF';print.style.cssText='border:0;border-radius:16px;padding:13px 18px;background:#e9ddf5;color:#654087;font-weight:800';print.onclick=()=>{const w=window.open('','_blank');if(!w)return;w.document.write('<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>وسام الإنجاز الفني</title><style>body{font-family:Tahoma,Arial;padding:15px}*{box-sizing:border-box}.cert{min-height:95vh;border:8px double #d9ad55;border-radius:28px;background:linear-gradient(135deg,#f4e5ff,#fffdf6 52%,#d9f7f2);text-align:center;padding:30px;color:#70418e;display:flex;flex-direction:column;justify-content:center;gap:14px}.cert h1{font-size:38px;color:#7739a0}.cert h2{font-size:28px;color:#12898d}</style></head><body><div class="cert">'+cert.innerHTML+'</div>
+<!-- Reliable navigation and announcement ticker startup -->
+<style>
+#tickerWindow .ticker-text{animation:tickerMove 18s linear infinite!important;animation-play-state:running!important}
+#tickerWindow.paused .ticker-text{animation-play-state:paused!important}
+</style>
+<script>
+(function(){
+ function startTickerOnOpen(){
+  const win=document.getElementById('tickerWindow');
+  const btn=document.querySelector('#tickerStrip button[onclick^="toggleTicker"]');
+  if(!win)return;
+  win.classList.remove('paused');
+  win.querySelectorAll('.ticker-text').forEach(function(el){el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+  if(btn)btn.textContent='⏸ إيقاف';
+ }
+ window.toggleTicker=function(btn){
+  const win=document.getElementById('tickerWindow');if(!win)return;
+  const paused=win.classList.toggle('paused');
+  if(btn)btn.textContent=paused?'▶ تشغيل':'⏸ إيقاف';
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startTickerOnOpen);else startTickerOnOpen();
+ window.addEventListener('pageshow',startTickerOnOpen);
+})();
+</script>
+
+</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),350)};actions.appendChild(print);
  const close=document.createElement('button');close.textContent='إغلاق';close.style.cssText='border:0;border-radius:16px;padding:13px 18px;background:#783e9c;color:white;font-weight:800';close.onclick=()=>modal.remove();actions.appendChild(close);card.appendChild(actions);modal.appendChild(card);document.body.appendChild(modal);
 }
 
